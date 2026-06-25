@@ -5,7 +5,15 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // Scroll suave
+    const menuToggle = document.getElementById("menu-toggle");
+    const menu = document.getElementById("menu");
+
+    if (menuToggle && menu) {
+        menuToggle.addEventListener("click", () => {
+            menu.classList.toggle("active");
+        });
+    }
+
     const enlaces = document.querySelectorAll('a[href^="#"]');
 
     enlaces.forEach(enlace => {
@@ -19,10 +27,15 @@ document.addEventListener("DOMContentLoaded", () => {
                     behavior: "smooth"
                 });
             }
+
+            if (menu) {
+                menu.classList.remove("active");
+            }
         });
     });
 
-    // Galería CONTROL DE TALLER
+    // Galería automática CONTROL DE TALLER
+
     const mainScreenshot = document.getElementById("mainScreenshot");
     const galleryItems = document.querySelectorAll(".gallery-item");
 
@@ -33,6 +46,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const item = galleryItems[index];
         const img = item.getAttribute("data-img");
+
+        if (!img) return;
 
         mainScreenshot.style.opacity = "0";
 
